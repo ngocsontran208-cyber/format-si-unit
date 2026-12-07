@@ -10,7 +10,7 @@ export type { BaseTscircuitUnit } from "./get-base-tscircuit-unit"
 const UNITLESS_NUMBER_PATTERN =
   /^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?$/
 const NUMBER_WITH_UNIT_PATTERN =
-  /^([+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?)\s*([^\d\s.+-][^\s]*)$/
+  /^([+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?)\s*([^\d\s.,+-][^\d\s,]*)$/
 
 export function parseAndConvertSiUnit(
   v: {

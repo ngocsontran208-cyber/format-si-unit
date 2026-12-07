@@ -50,6 +50,8 @@ const unitMappings: Record<BaseTscircuitUnit, UnitDefinition> = {
     baseUnit: "Ω",
     unprefixedVariants: {
       Ω: 1,
+      R: 1,
+      r: 1,
       ohm: 1,
       Ohm: 1,
     },
@@ -59,6 +61,8 @@ const unitMappings: Record<BaseTscircuitUnit, UnitDefinition> = {
       mOhm: 1e-3,
       milliohm: 1e-3,
       Ω: 1,
+      R: 1,
+      r: 1,
       ohm: 1,
       Ohm: 1,
       kΩ: 1e3,

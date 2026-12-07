@@ -7,6 +7,7 @@ describe("parseAndConvertSiUnit rejects stacked prefixes and invalid units", () 
       "10kkΩ",
       "1kMΩ",
       "1kmΩ",
+      "1kkR",
       "1kkohm",
       "1kpF",
       "100nnF",
@@ -39,7 +40,9 @@ describe("parseAndConvertSiUnit rejects stacked prefixes and invalid units", () 
       "10kΩΩ",
       "10k 1%",
       "10k 1",
-      "10k2",
+      "10kΩ2",
+      "1mm2",
+      "1,5mm",
       "10W",
       "10xyz",
       "10-",
@@ -62,6 +65,21 @@ describe("parseAndConvertSiUnit rejects stacked prefixes and invalid units", () 
       parsedUnit: "kΩ",
       unitOfValue: "Ω",
       value: 10_000,
+    })
+    expect(parseAndConvertSiUnit("51R", "Ω")).toEqual({
+      parsedUnit: "R",
+      unitOfValue: "Ω",
+      value: 51,
+    })
+    expect(parseAndConvertSiUnit("100r")).toEqual({
+      parsedUnit: "r",
+      unitOfValue: "Ω",
+      value: 100,
+    })
+    expect(parseAndConvertSiUnit("0R")).toEqual({
+      parsedUnit: "R",
+      unitOfValue: "Ω",
+      value: 0,
     })
     const parsedCapacitor = parseAndConvertSiUnit("100nF", "F")
     expect(parsedCapacitor.parsedUnit).toBe("nF")
